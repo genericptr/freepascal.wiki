@@ -1,4 +1,5 @@
 
+
 # Introduction
 
 *Traits* allow a "composition over inheritance" model which complement the existing single inheritance model introduced in Object Pascal. Traits are similar to multiple inheritance in languages such as C++ and Java, with the difference being an explicit reference to the class (or trait) which is being implemented.
@@ -136,6 +137,19 @@ begin
   // is implemented in the private section of TMyClass
   writeln(c.field):
 end;
+```
+
+Trait can only be implemented in the class which they are declared.
+
+```pascal
+type  
+  TBaseClass = class
+    _trait: TSomeTrait;
+  end;
+  TMyClass = class(TBaseClass)
+    // ERROR: _trait is not found in current class
+    property someTrait: TSomeTrait implements _trait;
+  end;
 ```
 
 # Overrides
