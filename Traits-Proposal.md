@@ -13,7 +13,8 @@
 
  - Traits are declared as fields inside of structs (`class`, `object`, `record` types).
  - Traits are implemented (i.e. export namespace) using properties.
- 
+ - Methods are fields with `public` visibility are exported.
+
 Traits may require some minor syntax additions. Here some proposed options:
 
  - Traits introduce a new structured type named `trait`.
@@ -34,7 +35,7 @@ type
     private
       _trait: TSomeTrait;
     public
-      property helper: TSomeTrait implements _trait;
+      property someTrait: TSomeTrait implements _trait;
   end;
 
 var
