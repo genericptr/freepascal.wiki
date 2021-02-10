@@ -75,7 +75,7 @@ Traits are implemented based on `object` but have other limitations of what can 
 
 ### Allowed but not exported:
 
-- Properties
+- Properties (TODO: this because trait fields are going to implemented via properties)
 - Class var
 - Type/const sections
 
@@ -146,11 +146,14 @@ type
   TBaseClass = class
     _trait: TSomeTrait;
   end;
+
   TMyClass = class(TBaseClass)
     // ERROR: _trait is not found in current class
     property someTrait: TSomeTrait implements _trait;
   end;
 ```
+
+TODO: should traits be required to be part of the `private` section since they are only allowed to be implemented by the class in which they are declared?
 
 # Overrides
 
