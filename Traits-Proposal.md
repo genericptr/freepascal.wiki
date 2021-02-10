@@ -8,10 +8,11 @@
 - **PHP** (trait): https://www.php.net/manual/en/language.oop5.traits.php
 - **Python** (mixing): https://devtut.github.io/python/mixins.html#mixin
 - **Swift** (default protocol implementation): https://nshipster.com/swift-default-protocol-implementations/
+
 # Basics
 
  - Traits are declared as fields inside of structs (`class`, `object`, `record` types).
- - Traits are implemented using properties and the `implements` keyword.
+ - Traits are implemented (i.e. export namespace) using properties.
  
 Traits may require some minor syntax additions. Here some proposed options:
 
@@ -289,6 +290,8 @@ end;
 # Declaring Trait as Variables
 
 This is illegal is all cases. Traits can only be declared as fields inside of structs (`class`, `object`, `record` types).
+
+TODO: what about pointers to trait fields?
 
 ```pascal
 type
