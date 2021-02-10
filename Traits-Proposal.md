@@ -7,7 +7,7 @@
 # Similar Implementations in Other Languages
 
 - **PHP** (trait): https://www.php.net/manual/en/language.oop5.traits.php
-- **Python** (mixing): https://devtut.github.io/python/mixins.html#mixin
+- **Python** (mixin): https://devtut.github.io/python/mixins.html#mixin
 - **Swift** (default protocol):
   - https://nshipster.com/swift-default-protocol-implementations/
   - http://machinethink.net/blog/mixins-and-traits-in-swift-2.0/
