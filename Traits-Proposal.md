@@ -12,6 +12,9 @@
   - https://nshipster.com/swift-default-protocol-implementations/
   - http://machinethink.net/blog/mixins-and-traits-in-swift-2.0/
 
+General information:
+- https://en.wikipedia.org/wiki/Trait_(computer_programming)
+
 # Basics
 
  - Traits are declared as fields inside of structs (`class`, `object`, `record` types).
