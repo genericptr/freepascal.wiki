@@ -159,7 +159,43 @@ TODO: should traits be required to be part of the `private` section since they a
 
 # Overrides
 
-The `virtual` and `override` keywords are used in order to be consistent with normal class syntax, however in the example below there is no VTable generated because the compiler can resolve the methods statically.
+The simplest approach is to introduce no new syntax and not require the use of virtual/override then simply have the programmer write boilerplate methods:
+
+```pascal
+type
+  TTraitA = trait
+    procedure DoThis;
+  end;
+  TTraitB = trait
+    procedure DoThis;
+  end;
+  
+type
+  TMyClass = class
+    private
+      property traitA: TTraitA implements _traitA;
+      property traitB: TTraitB implements _traitB;
+    public
+      // DoThis now hides traitB.DoThis like it would in normal Object Pascal
+      procedure DoThis;
+  end;
+
+procedure TMyClass.DoThis;
+begin
+  // resolve the conflict by directly referencing the trait
+  traitB.DoThis;
+end;
+
+var
+  c: TMyClass;
+begin
+  c := TMyClass.Create;
+  c.DoThis;
+end;
+```
+Another approach is to use the `virtual` and `override` keywords and resolve conflicts using a new `from` keyword. If the programmer does not provide a method body the compiler can generate this for them.
+
+Finally the `inherited` keyword will point to the trait which the method is overriding.
 
 ```pascal
 type
@@ -187,19 +223,47 @@ type
     procedure DoThis; override from traitA;
   end;
 
-```
-
-Continued from the example above to illustrate the inherited keyword. 
-
-```pascal
 procedure TMyClass.DoThis;
 begin
   // calls traitB.DoThis
+  // inherited is now basically an alias for "traitB."
   inherited DoThis;
-  // identical code
-  traitB.DoThis;
 end;
 
+```
+
+# Polymorphism with Traits
+
+One possible solution is to introduce a base class with virtual methods which are implemented via a trait. `TBaseClass` has a virtual method so `TMyClass` will have a VTable and any overrides performed by traits will have to insert entries into the table.
+
+```pascal
+type
+  TBaseClass = class
+    procedure DoThis; virtual;
+  end;
+
+  TMyClass = class(TBaseClass)
+    private
+      _trait: TSomeTrait;
+      property someTrait: TSomeTrait implements _trait;
+    public
+      { TMyClass has a VTable so the compiler may need to 
+        generate a method body for this function so that the
+        virtual method is called properly.  }
+      procedure DoThis; override;
+  end;
+
+procedure DoStuff(c: TBaseClass);
+begin
+  c.DoThis;
+end;
+
+var
+  c: TMyClass;
+begin
+  c := TMyClass.Create;
+  DoStuff(c);
+end;
 ```
 
 # Ambiguity/Conflicts
@@ -270,40 +334,6 @@ begin
   c := TMyClass.Create;
   // calls c.B.DoThis
   c.DoThis;
-end;
-```
-
-# Polymorphism with Traits
-
-One possible solution is to introduce a base class with virtual methods which are implemented via a trait. `TBaseClass` has a virtual method so `TMyClass` will have a VTable and any overrides performed by traits will have to insert entries into the table.
-
-```pascal
-type
-  TBaseClass = class
-	procedure DoThis; virtual;
-  end;
-
-  TMyClass = class(TBaseClass)
-    private
-      _trait: TSomeTrait;
-      property someTrait: TSomeTrait implements _trait;
-    public
-      { TMyClass has a VTable so the compiler may need to 
-        generate a method body for this function so that the
-        virtual method is called properly.  }
-      procedure DoThis; override;
-  end;
-
-procedure DoStuff(c: TBaseClass);
-begin
-  c.DoThis;
-end;
-
-var
-  c: TMyClass;
-begin
-  c := TMyClass.Create;
-  DoStuff(c);
 end;
 ```
 
