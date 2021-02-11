@@ -104,7 +104,7 @@ type
     private
       _trait: TSomeTrait;
     public
-      property helper: TSomeTrait implements _trait;
+      property someTrait: TSomeTrait implements _trait;
   end;
 
 var
@@ -128,7 +128,7 @@ type
   TMyClass = class
     private
       _trait: TSomeTrait;
-      property helper: TSomeTrait implements _trait;
+      property someTrait: TSomeTrait implements _trait;
   end;
 
 var
@@ -157,7 +157,7 @@ type
 
 TODO: should traits be required to be part of the `private` section since they are only allowed to be implemented by the class in which they are declared?
 
-# Overrides
+# Resolving Conflicts
 
 The simplest approach is to introduce no new syntax and not require the use of virtual/override then simply have the programmer write boilerplate methods:
 
@@ -225,8 +225,8 @@ type
 
 procedure TMyClass.DoThis;
 begin
-  // calls traitB.DoThis
-  // inherited is now basically an alias for "traitB."
+  { calls traitB.DoThis
+    inherited is now basically an alias for "traitB." }
   inherited DoThis;
 end;
 
@@ -234,27 +234,45 @@ end;
 
 # Polymorphism with Traits
 
-One possible solution is to introduce a base class with virtual methods which are implemented via a trait. `TBaseClass` has a virtual method so `TMyClass` will have a VTable and any overrides performed by traits will have to insert entries into the table.
+Polymorphism can be accomplished by overriding a method implemented by a trait. 
 
 ```pascal
 type
-  TBaseClass = class
+  TMyTrait = trait
     procedure DoThis; virtual;
   end;
 
-  TMyClass = class(TBaseClass)
+  TBaseClass = class
     private
-      _trait: TSomeTrait;
-      property someTrait: TSomeTrait implements _trait;
+      _trait: TMyTrait;
+    protected
+      { trait imports a virtual method and thus a VMT is generated... }
+      property myTrait: TMyTrait implements _trait;
+  end;
+
+  TMyClass = class(TBaseClass)
     public
-      { TMyClass has a VTable so the compiler may need to 
-        generate a method body for this function so that the
-        virtual method is called properly.  }
+      { ...override the virtual method like regular Object Pascal }
       procedure DoThis; override;
   end;
 
+procedure TMyTrait.DoThis;
+begin
+  writeln('This');
+end;
+
+procedure TMyClass.DoThis;
+begin
+  { call the traits implementation.
+    optionally the "inherited" keyword could be mapped to "someTrait." 
+    but that is not strictly required. }
+  write('Do-');
+  myTrait.DoThis;
+end;
+
 procedure DoStuff(c: TBaseClass);
 begin
+  { prints "Do-This" }
   c.DoThis;
 end;
 
@@ -270,7 +288,7 @@ end;
 
 Traits should not allow the programmer to write ambiguous code and should follow existing rules of Object Pascal.
 
-### Implemented the same trait more than once:
+### Implementing the same trait more than once:
 
 ```pascal
 type
@@ -303,38 +321,6 @@ type
       property A: TTraitA implements _traitA;
       property B: TTraitB implements _traitB;  // ERROR, duplicate identifier "field" is being introduced
   end;
-```
-
-### Duplicate methods
-
-Object Pascal allows hiding methods so traits should as well. The order which the traits are implemented matters.
-
-```pascal
-type
-  TTraitA = trait
-    procedure DoThis;
-  end;
-  TTraitB = trait
-    procedure DoThis;
-  end;
-
-type
-  TMyClass = class
-    private
-      _traitA: TTraitA;
-      _traitB: TTraitB;
-    public
-      property A: TTraitA implements _traitA;
-      property B: TTraitB implements _traitB;
-  end;
-
-var
-  c: TMyClass;
-begin
-  c := TMyClass.Create;
-  // calls c.B.DoThis
-  c.DoThis;
-end;
 ```
 
 # Declaring Trait as Variables
