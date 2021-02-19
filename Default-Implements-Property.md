@@ -19,6 +19,10 @@ Another proposed syntax for implementing traits in FPC via existing interface de
 ### Example:
 
 ```pascal
+
+{$mode objfpc}
+{$interfaces corba}
+
 type
   ICircle = interface
     procedure Draw;
@@ -30,7 +34,7 @@ type
   end;
 
 type
-  TMyShape = class(ICircle)
+  TShape = class(ICircle)
   private
     m_circle: TCircle;
   public
