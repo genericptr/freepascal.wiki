@@ -24,7 +24,7 @@ type
   end;
 
 type
-  TMyShape = class(TShape, ICircle)
+  TMyShape = class(ICircle)
   private
     m_circle: TCircle;
   public
