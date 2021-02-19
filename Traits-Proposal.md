@@ -14,6 +14,12 @@
 
 General information:
 - https://en.wikipedia.org/wiki/Trait_(computer_programming)
+- https://en.wikipedia.org/wiki/Mixin
+
+Threads:
+- `[fpc-pascal] Traits Proposal` (discussion of this topic) http://free-pascal-general.1045716.n5.nabble.com/Traits-Proposal-td5736607.html
+- `[fpc-pascal] mixin feature` https://lists.freepascal.org/fpc-pascal/2009-December/023815.html
+- `[fpc-pascal] Interface delegates and the implements property specifier` https://lists.freepascal.org/fpc-pascal/2019-December/057213.html
 
 # Basics
 
