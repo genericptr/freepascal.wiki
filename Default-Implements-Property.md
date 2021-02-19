@@ -14,6 +14,7 @@ Another proposed syntax for implementing traits in FPC via existing interface de
 
 * Records/objects are not allowed because the feature is tied to interfaces.
 * Fields are not directly exposed and require the use wrappers getter/setter methods.
+* Interface delegation can not directly affect a classes VMT so overriding is not directly possible.
 
 ### Example:
 
