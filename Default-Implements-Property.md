@@ -10,6 +10,11 @@ Another proposed syntax for implementing traits in FPC via existing interface de
 * The interface being implemented does not need to be included in the declaration (required to make feature would with non-class structs).
 * Method resolution must be extended to work with implemented classes (not supported yet in FPC but required for Delphi compatibility).
 
+### Restrictions:
+
+* Records/objects are not allowed because the feature is tied to interfaces.
+* Fields are not directly exposed and require the use wrappers getter/setter methods.
+
 ### Example:
 
 ```pascal
