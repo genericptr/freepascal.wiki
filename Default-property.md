@@ -5,15 +5,12 @@ This proposal for _default properties_ "hoists" some members of the underlying c
 
 ## Key points:
 
-* Only class types are allowed
-* Assignment are handled via := operator
-* Public methods are hoisted (and overloaded with other method in the record)
-* Public properties are hoisted
-* Public field are hoisted
-* Class helpers should work as normal
-* `read` vs `write` access only applies to hoisted fields and properties.
-
-(TODO: typed pointers should be allowed?) 
+* Only class types are allowed (TODO: typed pointers should be allowed also?) 
+* Hoisting happens in the same visibility level as the default property.
+* Methods are hoisted (and overloaded with other method in the record).
+* Properties are hoisted.
+* Fields are hoisted.
+* Class helpers should work as normal.
 
 ## Implementation details:
 
@@ -23,8 +20,6 @@ Properties are synthesized as to reference the default property class.
 
 Fields are hoisted by creating a property which references the field in the default property class.
 
-
-
 ## Example:
 
 ```pascal
@@ -32,7 +27,7 @@ type
   generic TManaged<T: TObject> = record
   private
     m_object: T;
-    refCount: LongInt;
+    refCount: PLongInt;
     class operator := (r: T): TManaged;
     class operator Initialize(var r: TManaged);
     class operator Finalize(var r: TManaged);
